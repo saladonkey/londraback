@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: correspondencia-backend
+  name: correspondencia-backend-development-londra-srv
+  namespace: development-londra
+spec:
+  ports:
+    - name: front
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+  selector:
+    app: correspondencia-backend-development-londra-deploy
+    version: 0.1.0
+  type: ClusterIP

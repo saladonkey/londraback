@@ -1,0 +1,5 @@
+export { CrearSolicitudCiudadanoDto } from './crear-solicitud-ciudadano.dto'
+export { ModificarSolicitudCiudadanoDto } from './modificar-solicitud-ciudadano.dto'
+export { ArmarDocumentoExternoDto } from './armar-documento-externo.dto'
+export { ArmarFlujoDerivacionAutomaticaDto } from './modificar-solicitud-ciudadano.dto'
+export { DetalleSolicitudDto } from './detalle-solicitud.dto'

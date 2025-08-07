@@ -1,0 +1,12 @@
+module.exports = {
+  apps: [
+    {
+      name: 'correspondencia-backend',
+      script: './dist/src/main.js',
+      instances: 1,
+      env: {
+        NODE_ENV: 'production',
+      },
+    },
+  ],
+}

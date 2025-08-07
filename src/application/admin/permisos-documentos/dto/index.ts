@@ -1,0 +1,5 @@
+export { CrearPermisoDocumentosDto } from './crear-permiso-documentos.dto'
+export { FiltroListaGruposDocumentosDto } from './filtro-lista-grupos-documentos.dto'
+export { FiltrosListarArbolPermisosDocumentosDto } from './filtro-listar-arbol-permisos-documentos.dto'
+export { ParamTipoDocumentosDto } from './filtro-lista-grupos-documentos.dto'
+export { ListaPermisosDocumentosDto } from './lista-permisos-documentos.dto'

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        ._body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .table-detalle-vd {
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+        }
+
+        .table-detalle-vd td,
+        .table-detalle-vd th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        .table-detalle-vd p {
+            margin: 0;
+        }
+
+        .table-detalle-vd strong {
+            font-weight: bold;
+        }
+        
+        .data-form-correo {
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="_body">
+<table class="table-detalle-vd">
+    <% if (institucion) { %>
+        <tr>
+            <td>
+                <p><strong>Institución:</strong></p>
+            </td>
+            <td>
+                <p><%= institucion %></p>
+            </td>
+        </tr>
+    <% } %>
+
+    <% if (remitente) { %>
+        <tr>
+            <td>
+                <p><strong>Remitente:</strong></p>
+            </td>
+            <td>
+                <p><%= remitente %></p>
+            </td>
+        </tr>
+    <% } %>
+
+    <% if (cargo) { %>
+        <tr>
+            <td>
+                <p><strong>Cargo:</strong></p>
+            </td>
+            <td>
+                <p><%= cargo %></p>
+            </td>
+        </tr>
+    <% } %>
+
+    <% if (citeReferencial) { %>
+        <tr>
+            <td>
+                <p><strong>Cite Referencial:</strong></p>
+
+            </td>
+            <td>
+                <p><%= citeReferencial %></p>
+            </td>
+        </tr>
+    <% } %>
+
+    <% if (correo) { %>
+        <tr>
+            <td>
+                <p><strong>Correo:</strong></p>
+            </td>
+            <td>
+                <p class="data-form-correo"><%= correo %></p>
+            </td>
+        </tr>
+    <% } %>
+
+    <% if (observaciones) { %>
+        <tr>
+            <td>
+                <p><strong>Observaciones:</strong></p>
+            </td>
+            <td>
+                <p><%= observaciones %></p>
+            </td>
+        </tr>
+    <% } %>
+</table>
+</body>
+</html>
+

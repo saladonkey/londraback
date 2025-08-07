@@ -1,0 +1,136 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: correspondencia-backend-development-londra-deploy
+    app.kubernetes.io/instance: correspondencia-backend
+    version: 0.1.0
+  name: correspondencia-backend-development-londra-deploy
+  namespace: development-londra
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: correspondencia-backend-development-londra-deploy
+      version: 0.1.0
+  template:
+    metadata:
+      annotations:
+        timestamp: '2024-06-12 15:20:55.253413582 +0000 UTC m=+0.047690617'
+        vault.hashicorp.com/agent-inject: 'true'
+        vault.hashicorp.com/agent-inject-secret-credentials.txt: >-
+          upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s
+        vault.hashicorp.com/agent-inject-secret-env.txt: >-
+          upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s
+        vault.hashicorp.com/agent-inject-secret-vars.sh: >-
+          upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s
+        vault.hashicorp.com/agent-inject-template-credentials.txt: >
+          {{- with secret
+          "upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          export {{ $k }}='{{ $v }}'
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-env.txt: >
+          {{- with secret
+          "upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          {{ $k }}={{ $v }}
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/agent-inject-template-vars.sh: >
+          #!/bin/sh
+
+          echo vars
+
+          {{- with secret
+          "upat_v2/kt7/correspondencia/development-londra/correspondencia-backend/k8s"
+          -}}
+
+          {{ range $k, $v := .Data.data }}
+
+          echo "export {{ $k }}='{{ $v }}'"
+
+          export {{ $k }}='{{ $v }}'
+
+          echo "{{ $k }}={{ $v }}" >> /home/node/app/.env
+
+          {{ end }}
+
+          {{- end }}
+        vault.hashicorp.com/auth-path: auth/kt7-development-londra
+        vault.hashicorp.com/log-level: debug
+        vault.hashicorp.com/role: kt7-development-londra-role
+      labels:
+        app: correspondencia-backend-development-londra-deploy
+        version: 0.1.0
+    spec:
+      containers:
+        - command:
+            - sh
+            - '-c'
+            - sh /vault/secrets/vars.sh &&  node dist/src/main
+          env:
+            - name: TZ
+              value: America/La_Paz
+          image: >-
+            hub.agcs.agetic.gob.bo/correspondencia/correspondencia-backend:0ccd39da
+          imagePullPolicy: Always
+          name: correspondencia-backend-development-londra
+          ports:
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - mountPath: /home/user/storage
+              name: nfs-volume
+            - mountPath: /etc/profile.d
+              name: share-volume
+            - mountPath: /tmp
+              name: varlog
+        - args:
+            - '-config.file=/etc/promtail/promtail-config.yaml'
+          image: 'grafana/promtail:latest'
+          name: promtail
+          volumeMounts:
+            - mountPath: /etc/promtail
+              name: promtail-config
+            - mountPath: /var/log
+              name: varlog
+            - mountPath: /var/lib/docker/containers
+              name: varlibdockercontainers
+              readOnly: true
+      imagePullSecrets:
+        - name: correspondencia-backend-development-londra-harbor
+      serviceAccountName: vault-development-londra-serviceaccount
+      volumes:
+        - name: nfs-volume
+          nfs:
+            path: >-
+              /mnt/nfsshare/kt7/correspondencia/development-londra/correspondencia-backend/nfs
+            server: 192.168.59.244
+        - emptyDir: {}
+          name: share-volume
+        - configMap:
+            name: promtail-correspondencia-backend-development-londra-configmap
+          name: promtail-config
+        - emptyDir: {}
+          name: varlog
+        - emptyDir: {}
+          name: varlibdockercontainers

@@ -1,0 +1,60 @@
+# compiled output
+/dist
+/node_modules
+
+# Logs
+/logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+!logs/.gitkeep
+
+# OS
+.DS_Store
+
+# IDE - VSCode
+.vscode
+/.lh
+/.history
+
+# Tests
+/coverage
+/.nyc_output
+test-report.xml
+.scannerwork
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+/.vscode
+
+requests.http
+database/migrations/
+documentation
+sonar-project.properties
+sonar-project.properties.sample
+
+# config
+/ecosystem.config.js
+/.env*
+!/.env.sample
+!/.env.production.sample
+
+# archivos temporales
+/tmp
+/temp
+
+# configuracion kon
+docker-init/kong.yml
+
+#storage
+/storage

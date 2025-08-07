@@ -1,0 +1,5 @@
+export { CrearPlantillaDto } from './crear-plantilla.dto'
+export { RespuestaPlantillasDto } from './respuesta-plantillas.dto'
+export { ActualizarPlantillaDto } from './crear-plantilla.dto'
+export { GenerarPdfPlantillaDto } from './generar-pdf-plantilla.dto'
+export { FiltroPlantillasDto } from './filtro-plantillas.dto'

@@ -1,0 +1,6 @@
+export { CrearOrganismoDto } from './crear-organismo.dto'
+export { nodoOrganigramaType } from './nodo-organigrama.dto'
+export { CrearHistoricoComisionDto } from './crear-historico-comision.dto'
+export { FiltrosListarOrganismosDto } from './filtro-listar-organismos.dto'
+export { ActualizarOrganismoDto } from './actualizar-organismo.dto'
+export { CrearOrganismoRegionalDto } from './crear-organismo-regional.dto'

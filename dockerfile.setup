@@ -1,0 +1,29 @@
+FROM hub.agcs.agetic.gob.bo/dockerhub-proxy/library/node:22 AS base
+WORKDIR /home/node/app
+
+COPY package*.json ./
+
+RUN apt-get update && apt-get install -y \
+    pkg-config \
+    libpango1.0-dev \
+    libcairo2-dev
+
+RUN npm set registry https://registry.agcs.agetic.gob.bo/ && \
+    npm set strict-ssl false && \
+    npm ci --prefer-offline --progress=false --no-audit
+
+COPY . .
+
+FROM base AS seeds-regional
+ARG ENTIDAD
+RUN npm run demo:seeds regional ${ENTIDAD}
+
+FROM base AS seeds-nacional
+ARG ENTIDAD
+RUN npm run demo:seeds nacional ${ENTIDAD}
+
+FROM base AS seeds-documentos
+RUN npm run demo:documentos
+
+FROM base AS seeds-hojas-ruta
+RUN npm run demo:hojas-ruta

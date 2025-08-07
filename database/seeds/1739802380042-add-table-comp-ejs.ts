@@ -1,0 +1,183 @@
+import { MigrationInterface, QueryRunner, Table, TableOptions } from 'typeorm'
+
+export class AddTableCompEjs1739802380042 implements MigrationInterface {
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    const table = await queryRunner.getTable('administracion.componentes_ejs')
+
+    if (table) return
+
+    const datosTabla: TableOptions = {
+      columns: [
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '30',
+          zerofill: false,
+          unsigned: false,
+          name: '_estado',
+          type: 'character varying',
+          comment: 'Estado del registro',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '30',
+          zerofill: false,
+          unsigned: false,
+          name: '_transaccion',
+          type: 'character varying',
+          comment: 'Tipo de operación ejecutada',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: '_usuario_creacion',
+          type: 'bigint',
+          comment: 'Id de usuario que creó el registro',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: '_fecha_creacion',
+          type: 'timestamp without time zone',
+          default: 'now()',
+          comment: 'Fecha de creación',
+        },
+        {
+          isNullable: true,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: '_usuario_modificacion',
+          type: 'bigint',
+          comment: 'Id de usuario que realizo una modificación',
+        },
+        {
+          isNullable: true,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: '_fecha_modificacion',
+          type: 'timestamp without time zone',
+          default: 'now()',
+          comment: 'Fecha en que se realizó una modificación',
+        },
+        {
+          isNullable: false,
+          isGenerated: true,
+          isPrimary: true,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: 'id',
+          type: 'bigint',
+          generationStrategy: 'increment',
+          comment: 'Clave primaria de la tabla Componentes EJS',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: 'id_componente',
+          type: 'bigint',
+          comment: 'Clave foranea que referencia la tabla Componente',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: 'contenido',
+          type: 'text',
+          comment: 'Contenido HTML del componente EJS',
+        },
+        {
+          isNullable: false,
+          isGenerated: false,
+          isPrimary: false,
+          isUnique: false,
+          isArray: false,
+          length: '',
+          zerofill: false,
+          unsigned: false,
+          name: 'version',
+          type: 'integer',
+          comment: 'Número de versión del componente EJS',
+        },
+      ],
+      indices: [],
+      foreignKeys: [
+        {
+          columnNames: ['id_componente'],
+          referencedColumnNames: ['id'],
+          name: 'FK_b897e3281615c941fea938d07ec',
+          referencedSchema: 'administracion',
+          referencedTableName: 'administracion.componentes',
+          onDelete: 'NO ACTION',
+          onUpdate: 'NO ACTION',
+        },
+      ],
+      uniques: [
+        {
+          columnNames: ['id_componente', 'version'],
+          name: 'UQ_6fc9251320f938cd7c1c50c212a',
+        },
+      ],
+      checks: [
+        {
+          columnNames: ['_estado'],
+          name: 'CHK_75002e0144675594b20271be27',
+          expression:
+            "((_estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[]))",
+        },
+      ],
+      exclusions: [],
+      justCreated: false,
+      withoutRowid: false,
+      schema: 'administracion',
+      name: 'administracion.componentes_ejs',
+    }
+
+    await queryRunner.createTable(new Table(datosTabla), true)
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  public async down(queryRunner: QueryRunner): Promise<void> {}
+}

@@ -1,0 +1,5 @@
+export { WebSession } from './WebSession'
+export { WebOptions } from './types'
+export { Consulta } from './Consulta'
+export { Method } from './constants'
+export { ejecutarTareas } from './tools'

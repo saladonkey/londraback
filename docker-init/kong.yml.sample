@@ -1,0 +1,20 @@
+_format_version: "3.0"
+_transform: true
+
+upstreams:
+- name: upstream-firma-digital
+  hash_fallback: none
+  targets:
+    - target: ip-servicio-firma-digital:5638
+    - target: ip-servicio-firma-digital:5639
+    - target: ip-servicio-firma-digital:5640
+services:
+- name: servicio-firma-digital
+  url: http://upstream-firma-digital/
+  routes:
+  - name: route-validar-firma
+    methods:
+    - POST
+    strip_path: false
+    paths:
+    - /validar

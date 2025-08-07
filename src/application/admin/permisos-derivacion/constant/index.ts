@@ -1,0 +1,24 @@
+export enum PermisoDerivacionEstado {
+  ACTIVO = 'ACTIVO',
+  INACTIVO = 'INACTIVO',
+}
+
+export enum TipoPermisosDerivacionEnum {
+  UNIDAD = 'UNIDAD',
+  CARGO = 'CARGO',
+  VENTANILLA = 'VENTANILLA',
+  GESTOR_CORRESPONDENCIA = 'GESTOR_CORRESPONDENCIA',
+  VENTANILLA_DIGITAL = 'VENTANILLA_DIGITAL',
+}
+
+export enum TipoPermisosDerivacionEnumValue {
+  UNIDADES = 'U',
+  CARGOS = 'C',
+  VENTANILLA = 'V',
+  GESTOR_CORRESPONDENCIA = 'GC',
+  VENTANILLA_DIGITAL = 'VD',
+  TODAS_VENTANILLAS = '0-V',
+  TODOS_GESTORES_CORRESPONDENCIA = '0-GC',
+}
+
+export const TODOS_DEPENDENCIAS = '0'

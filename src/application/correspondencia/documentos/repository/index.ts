@@ -1,0 +1,8 @@
+export { ArchivoAdjuntoRepository } from './archivo-adjunto.repository'
+export { ArchivoGeneradoRepository } from './archivo-generado.repository'
+export { DocumentoRepository } from './documento.repository'
+export { ParticipanteDocRepository } from './participante-doc.repository'
+export { ReferenciaDocRepository } from './referencia-doc.repository'
+export { DatoDocumentoRepository } from './dato-documento.repository'
+export { ConfigDocRepository } from './config-doc.repository'
+export { ReferenciaDocExternoRepository } from './referencia-doc-externo.repository'

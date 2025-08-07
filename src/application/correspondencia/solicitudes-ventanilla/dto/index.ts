@@ -1,0 +1,5 @@
+export { CrearSolicitudDto } from './crear-solicitud.dto'
+export { DerivarHojaRutaDto } from './derivar-hoja-ruta.dto'
+export { ActualizarSolicitudDto } from './actualizar-solicitud.dto'
+export { RespuestaSolicitudDto } from './respuesta-solicitud.dto'
+export { CerrarSolicitudDto } from './cerrar-solicitud.dto'

@@ -1,0 +1,6 @@
+export { BandejaDocumentoService } from './bandeja-documento.service'
+export { PermisosDocumentoService } from './permisos-documento.service'
+export { FlujoDocumentoMasivoService } from './flujo-documento-masivo.service'
+export { FlujoAsociacionDocumentoService } from './flujo-asociacion-documento.service'
+export { VerificaAccesoDocumentoService } from './verifica-acceso-documento.service'
+export { FlujoDocumentoExternoService } from './flujo-documento-externo.service'

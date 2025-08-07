@@ -1,0 +1,5 @@
+export { DocumentoService } from './documento.service'
+export { FirmaDocumentoService } from './firma-documento.service'
+export { ComponentesDocumentoService } from './componentes-documento.service'
+export { ReferenciaDocExternoService } from './referencia-doc-externo.service'
+export { SolicitudExternaEntradaService } from './solicitud-externa-entrada.service'

@@ -1,0 +1,306 @@
+Generar imagen de la aplicación:
+  image: hub.agcs.agetic.gob.bo/grc-kaniko/executor:debug
+  stage: build
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: on_success
+      allow_failure: false
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci build --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME --tag $CI_COMMIT_TAG --build-target app --secrets k8s
+
+Desplegar la aplicación en ArgoCD:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/curlimages/curl:latest
+  stage: deploy
+  dependencies:
+    - Generar imagen de la aplicación
+  needs:
+    - job: Generar imagen de la aplicación
+      artifacts: false
+  rules:
+    - if: $CI_COMMIT_TAG  
+      when: on_success
+      allow_failure: false
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci deploy --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME  
+
+Crear registro de la versión:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/curlimages/curl:latest
+  stage: release
+  needs:
+    - job: Desplegar la aplicación en ArgoCD
+      artifacts: false
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: on_success
+      allow_failure: false
+  tags: 
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci release register
+
+Setup de la base de datos:
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - manage-runner-project
+  script:
+    - source /home/gitlab-runner/.bashrc
+    - nvm use 22
+    - npm ci
+    - bash /opt/handler/proyectos/correspondencia/development-londra/correspondencia-backend/vault-kt7.sh
+    - python3 /opt/handler/envs-charge/toenv.py ./variables.json .
+    - sed 's#/mnt/almacenamiento/#/mnt/nfs_244/kt7/correspondencia/development-londra/correspondencia-backend/nfs#g' .env  > .ens ; mv .ens .env
+    - npm run setup
+  when: manual
+
+Seeds run de la base de datos:
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - manage-runner-project
+  script:
+    - source /home/gitlab-runner/.bashrc
+    - nvm use 22
+    - npm ci
+    - bash /opt/handler/proyectos/correspondencia/development-londra/correspondencia-backend/vault-kt7.sh
+    - python3 /opt/handler/envs-charge/toenv.py ./variables.json .
+    - sed 's#/mnt/almacenamiento/#/mnt/nfs_244/kt7/correspondencia/development-londra/correspondencia-backend/nfs#g' .env  > .ens ; mv .ens .env
+    - npm run seeds:run
+  when: manual
+
+Seeds demo entidad regional:
+  image: hub.agcs.agetic.gob.bo/grc-kaniko/executor:debug
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci build --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME --dockerfile dockerfile.setup --build-target seeds-regional --secrets k8s --nopush
+  when: manual
+
+Seeds demo entidad nacional:
+  image: hub.agcs.agetic.gob.bo/grc-kaniko/executor:debug
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci build --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME --dockerfile dockerfile.setup --build-target seeds-nacional --secrets k8s --nopush
+  when: manual
+
+Seeds demo documentos:
+  image: hub.agcs.agetic.gob.bo/grc-kaniko/executor:debug
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci build --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME --dockerfile dockerfile.setup --build-target seeds-documentos --secrets k8s --nopush
+  when: manual
+
+Seeds demo hojas-ruta:
+  image: hub.agcs.agetic.gob.bo/grc-kaniko/executor:debug
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci build --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME --dockerfile dockerfile.setup --build-target seeds-hojas-ruta --secrets k8s --nopush
+  when: manual
+
+Token aprobaciones:
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - manage-runner-project
+  script:
+    - source /home/gitlab-runner/.bashrc
+    - nvm use 22
+    - npm ci
+    - bash /opt/handler/proyectos/correspondencia/development-londra/correspondencia-backend/vault-kt7.sh
+    - python3 /opt/handler/envs-charge/toenv.py ./variables.json .
+    - sed 's#/mnt/almacenamiento/#/mnt/nfs_244/kt7/correspondencia/development-londra/correspondencia-backend/nfs#g' .env  > .ens ; mv .ens .env
+    - npm run command token aprobaciones $FECHA_EXPIRACION
+  when: manual
+
+Token acceso plantillas:
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - manage-runner-project
+  script:
+    - source /home/gitlab-runner/.bashrc
+    - nvm use 22
+    - npm ci
+    - bash /opt/handler/proyectos/correspondencia/development-londra/correspondencia-backend/vault-kt7.sh
+    - python3 /opt/handler/envs-charge/toenv.py ./variables.json .
+    - sed 's#/mnt/almacenamiento/#/mnt/nfs_244/kt7/correspondencia/development-londra/correspondencia-backend/nfs#g' .env  > .ens ; mv .ens .env
+    - npm run command token plantillas $FECHA_EXPIRACION
+  when: manual
+
+Token nido londras:
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - manage-runner-project
+  script:
+    - source /home/gitlab-runner/.bashrc
+    - nvm use 22
+    - npm ci
+    - bash /opt/handler/proyectos/correspondencia/development-londra/correspondencia-backend/vault-kt7.sh
+    - python3 /opt/handler/envs-charge/toenv.py ./variables.json .
+    - sed 's#/mnt/almacenamiento/#/mnt/nfs_244/kt7/correspondencia/development-londra/correspondencia-backend/nfs#g' .env  > .ens ; mv .ens .env
+    - npm run command token nido-londras $FECHA_EXPIRACION
+  when: manual
+
+###################################################################################################
+#                                                                                                 #
+#   Ambiente Test                                                                                  #
+#                                                                                                 #
+###################################################################################################
+Test - Desplegar aplicación en ArgoCD:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: deploy
+  dependencies:
+    - Generar imagen de la aplicación
+  needs:
+    - job: Generar imagen de la aplicación
+      artifacts: false
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci update-deploy --project $CI_PROJECT_NAME --src-env dev-londra --dst-env test-londra --git-ref $CI_COMMIT_TAG --secrets k8s --build-target app
+  when: manual
+
+Test - Setup de la base de datos:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run setup" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Seeds run de la base de datos:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run seeds:run" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Seeds demo entidad regional:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run demo:seeds regional $ENTIDAD" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Seeds demo entidad nacional:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run demo:seeds nacional $ENTIDAD" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Seeds demo documentos:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run demo:documentos" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Seeds demo hoja-ruta:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: setup
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run demo:hojas-ruta" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Token Aprobaciones:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run command token aprobaciones $FECHA_EXPIRACION" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Token Acceso Plantillas:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run command token plantillas $FECHA_EXPIRACION" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
+
+Test - Token Nido Londras:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: token
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci run-command --command "npm run command token nido-londras $FECHA_EXPIRACION" --project $CI_PROJECT_NAME --environment test-londra --git-ref $CI_COMMIT_TAG
+  when: manual
