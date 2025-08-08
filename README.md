@@ -109,6 +109,17 @@ Documentación relacionada con el proyecto:
 2. [Manual de actualización](UPDATE.md)
 3. [Documentación del proyecto](/docs/README.md)
 
+## 📚 Manuales
+
+1. [Manual rol administrador de entidad](docs/manuales/1.%20Manual%20Rol%20Administrador%20de%20entidad.pdf)
+2. [Manual rol servidor público](docs/manuales/2.%20Manual%20Rol%20Servidor%20Publico.pdf)
+3. [Manual rol ventanilla](docs/manuales/3.%20Manual%20Rol%20Ventanilla.pdf)
+4. [Manual rol ciudadano](docs/manuales/4.Manual%20Rol%20Ciudadano.pdf)
+5. [Manual rol gestor de correspondencia](docs/manuales/5.Manual%20Rol%20Gestor%20de%20correspondencia.pdf)
+6. [Manual rol administrador de contactos](docs/manuales/6.Manual%20Rol%20Administrador%20de%20Contactos.pdf)
+7. [Manual rol gestor de salida](docs/manuales/7.Manual%20Rol%20Gestor%20de%20Salida.pdf)
+
+
 ## 👥 Colaboradores
 
 - wilmer.quispe@agetic.gob.bo
