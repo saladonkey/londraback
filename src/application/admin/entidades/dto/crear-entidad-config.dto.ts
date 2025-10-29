@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { TipoInstancia } from '../constant'
 import { EntidadContactosDto } from './editar-entidad-contactos.dto'
+import { IsEnum } from 'class-validator'
 
 export class CrearEntidadConfigDto {
   @ApiProperty({
@@ -13,6 +14,9 @@ export class CrearEntidadConfigDto {
     description: 'Nombre de la entidad',
     example:
       'Agencia de Gobierno Electrónico y Tecnologías de Información y Comunicación',
+  })
+  @IsEnum(TipoInstancia, {
+    message: `El tipo debe ser alguno de los siguientes valores: ${Object.values(TipoInstancia).join(', ')}`,
   })
   tipo: TipoInstancia
 

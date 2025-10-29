@@ -93,12 +93,14 @@ export class UsuarioInternoService extends BaseService {
   async crearUsuarioInterno(
     usuarioDto: CrearUsuarioInternoDto,
     usuarioAuditoria: string,
+    contrastarUsuario = true,
     transaction?: EntityManager
   ) {
     // CREAR AL USUARIO
     const nuevoUsuario = await this.usuarioExtendidoServicio.crearUsuario(
       usuarioDto,
       usuarioAuditoria,
+      contrastarUsuario,
       transaction
     )
 
@@ -108,12 +110,14 @@ export class UsuarioInternoService extends BaseService {
   async crearUsuarioAdministradorEntidad(
     usuarioDto: CrearUsuarioInternoDto,
     usuarioAuditoria: string,
-    transaction: EntityManager
+    transaction: EntityManager,
+    contrastrarUsuario = true
   ) {
     // CREAR AL USUARIO
     const nuevoUsuario = await this.crearUsuarioInterno(
       usuarioDto,
       usuarioAuditoria,
+      contrastrarUsuario,
       transaction
     )
 

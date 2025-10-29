@@ -4,6 +4,7 @@ import { Configurations } from '../params'
 import dotenv from 'dotenv'
 import { PreconditionFailedException } from '@nestjs/common'
 import { Messages } from '../constants/response-messages'
+import { COLOR } from '../../core/logger/constants'
 
 dotenv.config()
 
@@ -21,7 +22,9 @@ export const correoLista = (value?: string | null) => {
       : false
 
   if (!resultado) {
-    throw new PreconditionFailedException(Messages.DOMINIO_EMAIL)
+    throw new PreconditionFailedException(
+      `${COLOR.RED}${Messages.DOMINIO_EMAIL}${COLOR.RESET}`
+    )
   }
   return resultado
 }

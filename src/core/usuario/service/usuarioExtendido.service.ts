@@ -88,6 +88,7 @@ export class UsuarioExtendidoService extends BaseService {
       tipoDocumento: TipoDocumento
     },
     usuarioAuditoria: string,
+    contrastarUsuario = true,
     transaction?: EntityManager
   ) {
     // VERIFICA QUE EL USUARIO NO SE ENCUENTRE REGISTRADO
@@ -114,33 +115,35 @@ export class UsuarioExtendidoService extends BaseService {
       }
     }
 
-    // VERIFICA QUE EL USUARIO ESTE REGISTRADO EN SEGIP
-    const datosSegip = await this.segipServices.contrastar({
-      nombres: usuarioDto.nombres,
-      primerApellido: usuarioDto.primerApellido,
-      segundoApellido: usuarioDto.segundoApellido,
-      nroDocumento: usuarioDto.nroDocumento,
-      fechaNacimiento: dayjs(usuarioDto.fechaNacimiento).toDate(),
-      tipoDocumento: usuarioDto.tipoDocumento,
-    })
+    if (contrastarUsuario) {
+      // VERIFICA QUE EL USUARIO ESTE REGISTRADO EN SEGIP
+      const datosSegip = await this.segipServices.contrastar({
+        nombres: usuarioDto.nombres,
+        primerApellido: usuarioDto.primerApellido,
+        segundoApellido: usuarioDto.segundoApellido,
+        nroDocumento: usuarioDto.nroDocumento,
+        fechaNacimiento: dayjs(usuarioDto.fechaNacimiento).toDate(),
+        tipoDocumento: usuarioDto.tipoDocumento,
+      })
 
-    if (!datosSegip || !datosSegip.finalizado) {
-      throw new PreconditionFailedException(
-        datosSegip.mensaje || Messages.INVALID_USER_SEGIP
-      )
-    }
+      if (!datosSegip || !datosSegip.finalizado) {
+        throw new PreconditionFailedException(
+          datosSegip.mensaje || Messages.INVALID_USER_SEGIP
+        )
+      }
 
-    // VERIFICA QUE EL USUARIO TENGA UNA CUENTA EN CIUDADANIA DIGITAL
-    const datosCiudadania = await this.verificarUsuarioCiudadania({
-      nroDocumento: usuarioDto.nroDocumento,
-      fechaNacimiento: usuarioDto.fechaNacimiento,
-      nombres: usuarioDto.nombres,
-      primerApellido: usuarioDto.primerApellido,
-      segundoApellido: usuarioDto.segundoApellido,
-      tipoDocumento: usuarioDto.tipoDocumento,
-    })
-    if (!datosCiudadania) {
-      throw new PreconditionFailedException(Messages.INVALID_USER_CIUDADANIA)
+      // VERIFICA QUE EL USUARIO TENGA UNA CUENTA EN CIUDADANIA DIGITAL
+      const datosCiudadania = await this.verificarUsuarioCiudadania({
+        nroDocumento: usuarioDto.nroDocumento,
+        fechaNacimiento: usuarioDto.fechaNacimiento,
+        nombres: usuarioDto.nombres,
+        primerApellido: usuarioDto.primerApellido,
+        segundoApellido: usuarioDto.segundoApellido,
+        tipoDocumento: usuarioDto.tipoDocumento,
+      })
+      if (!datosCiudadania) {
+        throw new PreconditionFailedException(Messages.INVALID_USER_CIUDADANIA)
+      }
     }
 
     const personaExistente = await this.personaRepositorio.buscarPersonaPorCI(

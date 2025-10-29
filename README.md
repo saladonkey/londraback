@@ -4,7 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue?style=flat-square&logo=postgresql)
 ![TypeORM](https://img.shields.io/badge/TypeORM-0.3-orange?style=flat-square)
-![Versión](https://img.shields.io/badge/version-v0.23.1-blue)
+![Versión](https://img.shields.io/badge/version-v0.25.4-blue)
 ![Licencia: LPG - Bolivia](https://img.shields.io/static/v1?label=license&message=LPG%20-%20Bolivia&color=green)
 
 ![LONDRA](./public/logos/londra.svg)
@@ -81,15 +81,16 @@ LONDRA es una plataforma digital integral desarrollada por la Agencia de Gobiern
 
 ### Servicios principales
 
-| Dependencia     | Descripción                                                                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Proveedor CD    | Servicio de ciudadanía digital que gestiona las autorizaciones                                                       |
-| Aprobaciones CD | Servicio de ciudadanía digital, que permite aprobar y verificar documentos                                           |
-| SEGIP           | Servicio de interoperabilidad utilizado para verificar y contrastar datos personales.                                |
-| Gob.bo          | Servicios que permiten obtener y validar información de entidades públicas y usuarios mensajeros                     |
-| Firma digital   | Servicio que permite firmar y validar documentos digitales                                                           |
-| Mosparo         | Sistema de protección anti-spam diseñado para la seguridad de formularios web y prevención de ataques automatizados. |
-| Redis           | Almacén de datos en memoria, utilizada como base de datos rápida o caché.                                            |
+| Dependencia        | Descripción                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Proveedor CD       | Servicio de ciudadanía digital que gestiona las autorizaciones                                                       |
+| Aprobaciones CD    | Servicio de ciudadanía digital, que permite aprobar y verificar documentos                                           |
+| SEGIP              | Servicio de interoperabilidad utilizado para verificar y contrastar datos personales.                                |
+| Ciudadanía Digital | Servicio de contrastación de usuarios con Ciudadanìa Digital                                                         |
+| Gob.bo             | Servicios que permiten obtener y validar información de entidades públicas y usuarios mensajeros                     |
+| Firma digital      | Servicio que permite firmar y validar documentos digitales                                                           |
+| Mosparo            | Sistema de protección anti-spam diseñado para la seguridad de formularios web y prevención de ataques automatizados. |
+| Redis              | Almacén de datos en memoria, utilizada como base de datos rápida o caché.                                            |
 
 ### Servicios opcionales
 
@@ -118,7 +119,6 @@ Documentación relacionada con el proyecto:
 5. [Manual rol gestor de correspondencia](docs/manuales/5.Manual%20Rol%20Gestor%20de%20correspondencia.pdf)
 6. [Manual rol administrador de contactos](docs/manuales/6.Manual%20Rol%20Administrador%20de%20Contactos.pdf)
 7. [Manual rol gestor de salida](docs/manuales/7.Manual%20Rol%20Gestor%20de%20Salida.pdf)
-
 
 ## 👥 Colaboradores
 

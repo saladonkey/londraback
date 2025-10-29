@@ -2,21 +2,45 @@
 
 ## 📋 1. Requerimientos
 
-| Nombre       | Versión | Descripción                                            | Instalación                                  |
-| ------------ | ------- | ------------------------------------------------------ | -------------------------------------------- |
-| `PostgreSQL` | ^17     | Gestor de base de datos.                               | https://www.postgresql.org/download          |
-| `Redis`      | ^7      | Gestor de base de datos en memoria.                    | https://redis.io/docs/install/install-redis/ |
-| `NodeJS`     | ^22     | Entorno de programación de JavaScript.                 | https://github.com/nvm-sh/nvm                |
-| `NPM`        | ^10     | Gestor de paquetes de NodeJS.                          | `npm install -g npm@10`                      |
-| `PM2`        | ^5      | Gestor avanzado de procesos de producción para NodeJS. | `npm install -g pm2@5`                       |
+### Requerimientos del servidor(Backend)
+
+| Nombre        | Versión    | Descripción                                            | Instalación                                  |
+| ------------- | ---------- | ------------------------------------------------------ | -------------------------------------------- |
+| `PostgreSQL`  | ^17        | Gestor de base de datos.                               | https://www.postgresql.org/download          |
+| `Redis`       | ^7         | Gestor de base de datos en memoria.                    | https://redis.io/docs/install/install-redis/ |
+| `NodeJS`      | ^22        | Entorno de programación de JavaScript.                 | https://github.com/nvm-sh/nvm                |
+| `NPM`         | ^10        | Gestor de paquetes de NodeJS.                          | `npm install -g npm@10`                      |
+| `PM2`         | ^5         | Gestor avanzado de procesos de producción para NodeJS. | `npm install -g pm2@5`                       |
+| `wkhtmltopdf` | 0.12.6.1-3 | Herramienta para generación de PDF's (con patched qt). | Ver instrucciones más abajo                  |
+
+### Requerimientos del cliente (Usuario final)
+
+| Nombre      | Versión                    | Descripción                                                | Instalación                                                |
+| ----------- | -------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `Jacobitus` | 1.2.1+ (recomendado 1.3.3) | Aplicación de escritorio para firma digital de documentos. | https://firmadigital.bo/herramientas/jacobitus-escritorio/ |
+
+> **Nota importante**: Jacobitus **NO** se instala en el servidor. Es una aplicación de escritorio que debe ser instalada en la computadora de cada usuario que necesite firmar documentos digitalmente.
 
 Adicionalmente existen requerimientos adicionales que se deben instalar en el sistema:
 
 **Herramienta wkhtmltopdf para la generación de PDF's:**
 
 ```bash
-apt install wkhtmltopdf
+wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb
+sudo apt install ./wkhtmltox*bookworm_amd64.deb
 ```
+
+Verificar que la versión instalada sea la siguiente o superior:
+
+```bash
+# Versión mínima compatible
+wkhtmltopdf 0.12.6.1 (with patched qt)
+
+# También es compatible con
+wkhtmltopdf 0.12.6.1-3 (with patched qt)
+```
+
+⚠️ Importante: Es imprescindible que la versión incluya la indicación (with patched qt)
 
 **Fuente(`Font`) para la generación de PDF's**
 
@@ -38,7 +62,7 @@ Si la fuente ha sido instalado correctamente, el siguiente comando deberá devol
 
 ```bash
 # Clonación del proyecto
-git clone https://gitlab.softwarelibre.gob.bo/agetic/sistema-correspondencia/correspondencia-backend.git
+git clone https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-backend.git
 
 # Ingresamos dentro de la carpeta del proyecto
 cd correspondencia-backend
@@ -331,6 +355,9 @@ Donde:
 | `MOSPARO_PUBLICKEY`  |                   | Clave pública                     |
 | `MOSPARO_PRIVATEKEY` |                   | Clave privada                     |
 
+Los valores de las anteriores variables para la integración con Mosparo se pueden obtener del sitio de
+Mosparo
+
 En las configuraciones generales considerar los siguientes aspectos:
 
 - En configuración de diseño(`Design`), debe establecer el valor de modo de diseño(`Design mode`) a `simple` de la
@@ -461,10 +488,15 @@ Para habilitar el registro de logs en la nube usando Loki:
 > ⚠️ Las siguientes variables están exclusivamente destinadas al entorno de desarrollo (`development`).  
 > En entornos de producción(`production`) no deberían incluirse, ya que podrían representar un riesgo de seguridad. ⚠️
 
-| Variable         | Valor por defecto       | Descripción                                         |
-| ---------------- | ----------------------- | --------------------------------------------------- |
-| `SWAGGER_SERVER` | `http://localhost:3000` | Válido solo para entorno de `development` o `test`. |
-|                  |
+| Variable                               | Valor por defecto        | Descripción                                                                                                                                       |
+| -------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DEMO_HABILITADO`                      | `false`                  | Válido solo para entorno de `development`. En entorno de producción siempre debe permanecer en `false`                                            |
+| `DEMO_ENTORNO`                         | `agcs`                   | Válido solo para entorno de `development`.                                                                                                        |
+| `DEMO_BACKEND_URL`                     | `http://localhost:3000/` | Válido solo para entorno de `development`. Se recomienda no cambiar su valor, mucho menos establecer a un dominio público por temas de seguridad. |
+| `DEMO_BACKEND_TOKEN_PARA_NIDO_LONDRAS` |                          | Válido solo para entorno de `development`. Generar este valor ejecutando el comando: `npm run command token nido-londras 01/01/2030`.             |
+| `DEMO_BACKEND_TOKEN_PARA_APROBACIONES` |                          | Válido solo para entorno de `development`. Generar este valor ejecutando el comando: `npm run command token aprobaciones 01/01/2030`.             |
+| `SWAGGER_SERVER`                       | `http://localhost:3000`  | Válido solo para entorno de `development` o `test`.                                                                                               |
+|                                        |
 
 ## 🎯 4. Inicialización de la base de datos(Proceso de `Setup`)
 
@@ -508,7 +540,48 @@ curl https://__URL_SISTEMA__/api/estado
 
 Donde **URL_SISTEMA** es la URL del backend desplegado.
 
-## 🧪 7. Testing y desarrollo
+## ▶️ 7. Inicialización del Sistema (Opcional)
+
+> **Nota:** Esta inicialización es necesaria únicamente en escenarios excepcionales donde la entidad no tenga acceso a SEGIP ni a la contrastación con Ciudadanía Digital.
+
+### Comando de Inicialización
+
+Para inicializar el sistema, ejecute el siguiente comando reemplazando los valores de ejemplo con los datos reales de su entidad y el usuario administrador:
+
+```bash
+npm run command initialize -- \
+  --entidad='{"idEntidad":"__ID_ENTIDAD__","tipo":"__TIPO_ENTIDAD__"}' \
+  --administrador='{"nroDocumento":"__NRO_DOCUMENTO__","tipoDocumento":"__TIPO_DOCUMENTO__","nombres":"__NOMBRES__","primerApellido":"__PRIMER_APELLIDO__","segundoApellido":"__SEGUNDO_APELLIDO__","fechaNacimiento":"__FECHA_NACIMIENTO__","genero":"__GENERO__","correoElectronico":"__CORREO__"}'
+```
+
+📌 Datos de la entidad
+
+| Variable           | Descripción                                    | Ejemplo de valor        |
+| ------------------ | ---------------------------------------------- | ----------------------- |
+| `__ID_ENTIDAD__`   | Identificador único de la entidad según GOB.BO | `123`                   |
+| `__TIPO_ENTIDAD__` | Tipo de entidad                                | `NACIONAL` / `REGIONAL` |
+
+👤 Datos del administrador
+
+| Variable               | Descripción                                | Ejemplo de valor          |
+| ---------------------- | ------------------------------------------ | ------------------------- |
+| `__NRO_DOCUMENTO__`    | Número de documento                        | `1957700067`              |
+| `__TIPO_DOCUMENTO__`   | Tipo de documento                          | `CI` / `CIE`              |
+| `__NOMBRES__`          | Nombres                                    | `JUAN`                    |
+| `__PRIMER_APELLIDO__`  | Primer apellido                            | `PEREZ`                   |
+| `__SEGUNDO_APELLIDO__` | Segundo apellido                           | `GARCÍA`                  |
+| `__FECHA_NACIMIENTO__` | Fecha de nacimiento (formato `YYYY-MM-DD`) | `1961-11-09`              |
+| `__GENERO__`           | Género                                     | `F` / `M`                 |
+| `__CORREO__`           | Correo electrónico                         | `juanperez@agetic.gob.bo` |
+
+⚠️ Consideraciones importantes
+
+- La base de datos debe estar inicializada antes de ejecutar el comando (ver punto 4)
+- Asegúrese de que todos los datos sean correctos antes de ejecutar el comando
+- El correo electrónico debe ser válido y accesible por el administrador
+- Este proceso se ejecuta una sola vez durante la configuración inicial
+
+## 🧪 8. Testing y desarrollo
 
 ### Ejecución de pruebas unitarias y de integración
 
@@ -535,9 +608,3 @@ npm run seeds:create database/seeds/addColumnCategoria
 # Ejecuta las migraciones
 npm run seeds:run
 ```
-
-## 📊 8. Monitoreo de logs
-
-Para el monitoreo y la visualización centralizada de logs, se recomienda utilizar Grafana, Loki y Promtail como stack de observabilidad.
-
-Para más info sobre los códigos de error ver el archivo [src/core/logger/README.md](./src/core/logger/README.md)

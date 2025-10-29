@@ -24,7 +24,7 @@ export class IopEntidadesService extends BaseService {
 
   async listarEntidades(): Promise<DatosEntidadType[]> {
     const method = 'GET'
-    const url = '/pu/entidad'
+    const url = '/publico/entidades'
     try {
       const requestOptions: AxiosRequestConfig<unknown> = {
         method,

@@ -52,6 +52,8 @@ export class PermisosConfiguracionesService extends BaseService {
             idUsuario: item.idUsuario,
             nombre: item.nombreCargo,
             tipo: TipoPermisosDerivacionEnum.CARGO,
+            cargoInterino:
+              item.tipoAsignacion === ParamTipoAsignacionCargo.INTERINO,
           }
           const key1 = `${nuevoItem.tipo}_${nuevoItem.idTipo}_${nuevoItem.tipo}`
           destinosDerivacion[key1] = nuevoItem

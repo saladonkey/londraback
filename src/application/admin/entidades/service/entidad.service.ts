@@ -182,7 +182,8 @@ export class EntidadService extends BaseService {
 
   async crearEntidadConfig(
     datos: ConfiguracionInicialDto,
-    usuarioAuditoria: string
+    usuarioAuditoria: string,
+    contrastarUsuario = true
   ) {
     /// VALIDACIONES
 
@@ -236,7 +237,8 @@ export class EntidadService extends BaseService {
             tipoDocumento: datos.administrador.persona.tipoDocumento,
           },
           usuarioAuditoria,
-          transaction
+          transaction,
+          contrastarUsuario
         )
       return { entidad: crearOrganismo, usuario: nuevoUsuario.id }
     }
