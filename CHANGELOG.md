@@ -2,6 +2,17 @@
 
 Todas las modificaciones relevantes de este proyecto se documentarán en este archivo.
 
+## [1.1.1] - 2025-11-17
+### Añadido
+- Documentación:
+  - [Manual de instalación con docker](INSTALL.docker.md)
+### Corregido
+- Fuente de imágenes de docker en dockerfile
+### Cambiado
+- Actualización de dependencias
+  - file-type 21.1.0
+  - pino 10.1.0
+
 ## [1.1.0] - 2025-10-28
 ### Añadido
 - Inicialización de entidad y registro de administrador en el sistema
@@ -65,3 +76,4 @@ Todas las modificaciones relevantes de este proyecto se documentarán en este ar
 
 [1.0.0]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-backend/-/releases/1.0.0
 [1.1.0]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-backend/-/releases/1.1.0
+[1.1.1]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-backend/-/releases/1.1.1

@@ -1,0 +1,17 @@
+services:
+  correspondencia-cli:
+    container_name: correspondencia-cli
+    build:
+      context: .
+      dockerfile: dockerfile
+      target: build
+    env_file:
+      - .env
+    command: /bin/bash 
+    stdin_open: true
+    tty: true
+    networks:
+      - correspondencia-network
+networks:
+  correspondencia-network:
+    driver: bridge

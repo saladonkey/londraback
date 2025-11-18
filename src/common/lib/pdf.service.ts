@@ -107,6 +107,7 @@ export class PdfService {
     await new Promise<string>((resolve, reject) => {
       logger.auditInfo('pdf_service', `Generando PDF...`, { rutaArchivo })
       const t1 = Date.now()
+      const alturaHeader = 4.5
       setTimeout(() => {
         wkhtmltopdf(
           template,
@@ -116,7 +117,9 @@ export class PdfService {
             pageSize: pageSize,
             marginLeft: `${margins.marginLeft}cm`,
             marginRight: `${margins.marginRight}cm`,
-            marginTop: `${margins.marginTop}cm`,
+            marginTop: cabecera
+              ? `${margins.marginTop + alturaHeader}cm`
+              : `${margins.marginTop}cm`,
             marginBottom: `${margins.marginBottom}cm`,
             ...(cabecera && { headerHtml: cabecera }),
             ...(footer && { footerHtml: footer }),

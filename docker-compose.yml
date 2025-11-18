@@ -1,7 +1,8 @@
 services:
   postgres:
-    container_name: postgres-correspondencia
-    image: postgres:17-alpine3.22
+    container_name: correspondencia-postgres
+    image: postgres:17
+    restart: unless-stopped
     env_file:
       - .env
     environment:
@@ -10,27 +11,37 @@ services:
       - POSTGRES_DB=${DB_DATABASE}
     volumes:
       - ./docker-init/init_db.sh:/docker-entrypoint-initdb.d/init_db.sh:ro
-      - 'correspondencia-data:/postgres-data'
+      - correspondencia-data:/var/lib/postgresql/data
     ports:
       - '${DB_PORT}:5432'
+    networks:
+      - correspondencia-network
+
   redis:
-    container_name: redis-correspondencia
-    image: redis:7.2.3-alpine3.18
+    container_name: correspondencia-redis
+    image: redis:7
     restart: unless-stopped
     env_file:
       - .env
-    command: redis-server --requirepass ${REDIS_PASS} --port 6379
+    command: redis-server --requirepass ${REDIS_PASS}
     ports:
-      - '${REDIS_PORT}:6379'
+      - '${REDIS_PORT:-6379}:6379'
+    networks:
+      - correspondencia-network
+  
   servicio-firma-digital:
-    image: hub.upat.agetic.gob.bo/servicios-firma-digital/servicios-firma-digital@sha256:0cc2157ff7fd3fac0f9e93404c462c9f4451deb31afd173fc92aebcbc4f25e94
+    build:
+      context: ../correspondencia-firma
+      dockerfile: Dockerfile
     restart: unless-stopped
     ports:
       - 5638-5640:8080
     deploy:
       replicas: 3
+    networks:
+      - correspondencia-network
   kong-correspondencia:
-    container_name: kong-correspondencia
+    container_name: correspondencia-kong
     image: kong:3.3.1-alpine
     environment:
       - KONG_DATABASE=off
@@ -45,19 +56,48 @@ services:
     ports:
       - 127.0.0.1:5637:8000
       - 127.0.0.1:5001:8001
+    networks:
+      - correspondencia-network
+  
   correspondencia-backend:
     container_name: correspondencia-backend
     build:
+      context: .
       dockerfile: dockerfile
       target: production
+    restart: unless-stopped
     env_file:
       - .env
-    # command: node dist/src/main
     ports:
       - '${PORT}:${PORT}'
     volumes:
       - ${STORAGE_NFS_PATH}:${STORAGE_NFS_PATH}
+      - ${LOG_FILE_PATH}:${LOG_FILE_PATH}
+    depends_on:
+      - postgres
+      - redis
     deploy:
       replicas: 1
+    networks:
+      - correspondencia-network
+  correspondencia-frontend:
+    container_name: correspondencia-frontend
+    build:
+      context: ../correspondencia-frontend
+      dockerfile: Dockerfile
+      target: app
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - '8080:3000'
+    deploy:
+      replicas: 1
+    networks:
+      - correspondencia-network
+networks:
+  correspondencia-network:
+    driver: bridge
+
 volumes:
   correspondencia-data: {}

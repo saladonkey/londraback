@@ -106,9 +106,10 @@ LONDRA es una plataforma digital integral desarrollada por la Agencia de Gobiern
 
 Documentación relacionada con el proyecto:
 
-1. [Manual de instalación](INSTALL.md)
-2. [Manual de actualización](UPDATE.md)
-3. [Documentación del proyecto](/docs/README.md)
+1. [Manual de instalación (Modo manual)](INSTALL.md)
+2. [Manual de instalación dockerizada](INSTALL.docker.md)
+3. [Manual de actualización](UPDATE.md)
+4. [Documentación del proyecto](/docs/README.md)
 
 ## 📚 Manuales
 
